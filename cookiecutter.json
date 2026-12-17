@@ -40,8 +40,8 @@
         "local_extensions.CurrentDateExtension"
     ],
     "__python_module": "{{ cookiecutter|modname }}",
-    "_catch_version": "3.16.0",
-    "_cibuildwheel_version": "4.2.1",
+    "_catch_version": "3.16.1",
+    "_cibuildwheel_version": "4.4.0",
     "__prompts__": {
         "project_name": "Project name",
         "remote_url": "Git remote URL (None to configure it later)",

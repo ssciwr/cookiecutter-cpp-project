@@ -21,8 +21,8 @@ comment:
 
 ignore:
   - app
-{%- if cookiecutter.python_bindings != "None" %}
+{% if cookiecutter.python_bindings != "None" %}
   - python
-{%- endif %}
+{% endif %}
   - "**/tests"
   - "**/Catch2"
