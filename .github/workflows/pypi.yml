@@ -15,9 +15,9 @@ jobs:
 
     steps:
     - name: Checking out the cookie cutter repository
-      uses: actions/checkout@v7
+      uses: actions/checkout@v7.0.1
 
-    - uses: actions/setup-python@v7
+    - uses: actions/setup-python@v7.1.0
       with:
         python-version: "3.13"
 
