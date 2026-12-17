@@ -36,9 +36,9 @@ def test_push_remote(cookies):
 def find_github_workflow_run(repo, workflow_name, sha, branch="main", event="push"):
     workflow = repo.get_workflow(workflow_name)
 
-    for _ in range(30):
-        for run in workflow.get_runs(branch=branch):
-            if run.head_sha == sha and run.event == event:
+    for _ in range(60):
+        for run in workflow.get_runs(head_sha=sha, event=event):
+            if run.head_branch == branch:
                 return run
 
         time.sleep(10)
@@ -46,7 +46,7 @@ def find_github_workflow_run(repo, workflow_name, sha, branch="main", event="pus
     pytest.fail(f"No {workflow_name} run found for {branch} at {sha}")
 
 @pytest.mark.integrations
-@pytest.mark.timeout(600)
+@pytest.mark.timeout(1800)
 def test_github_actions_ci_on_deployed_bake():
     # Authenticate with the Github API
     gh = github.Github(os.getenv("GH_API_ACCESS_TOKEN"))
@@ -126,12 +126,15 @@ def test_codecovio_github_deploy():
 
     # Ask CodeCov API for coverage information
     resp = requests.get(
-        f'https://api.codecov.io/api/v2/github/dokempf/repos/test-gha-cookiecutter/totals',
+        f'https://api.codecov.io/api/v2/github/dokempf/repos/test-gha-cookiecutter/commits/{sha}',
         headers={
             'authorization': f'Bearer {os.getenv("CODECOV_GH_API_ACCESS_TOKEN")}'
         },
-        params={"sha": sha}
-    ).json()
+        timeout=20,
+    )
+    resp.raise_for_status()
+    resp = resp.json()
+    assert resp["commitid"] == sha
 
     # Assert 100% coverage
     assert resp['totals']['coverage'] == 100
